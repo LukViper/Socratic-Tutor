@@ -1,0 +1,278 @@
+[
+  {
+    "id": "ssh",
+    "name": "SSH login",
+    "explanation": "SSH opens an encrypted remote shell. You specify a user, host, and often a non-default port.",
+    "aliases": ["ssh", "secure shell", "remote login"],
+    "expected_answers": [
+      "SSH lets me log into a remote machine securely",
+      "I connect with a username, hostname, and port",
+      "Bandit uses SSH on a high port rather than 22"
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "ls",
+    "name": "Listing files",
+    "explanation": "ls shows names in a directory so you can see what is available to inspect.",
+    "aliases": ["ls", "list", "directory listing"],
+    "expected_answers": [
+      "ls lists files in a directory",
+      "I use ls to see what files are here",
+      "listing shows filenames in the current folder"
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "ls_la",
+    "name": "Long listing and hidden files",
+    "explanation": "ls -la shows hidden names, permissions, owner, and size. Names starting with a dot are hidden from plain ls.",
+    "aliases": ["ls -la", "ls -a", "hidden listing"],
+    "expected_answers": [
+      "ls -la shows hidden files and details",
+      "files starting with a dot are hidden",
+      "plain ls does not show dotfiles"
+    ],
+    "prerequisites": ["ls"]
+  },
+  {
+    "id": "cat",
+    "name": "Reading files with cat",
+    "explanation": "cat writes file contents to the terminal. It needs a filename the shell can pass through unchanged.",
+    "aliases": ["cat", "concatenate", "read file"],
+    "expected_answers": [
+      "cat prints the contents of a file",
+      "I use cat to read a text file",
+      "cat filename shows what is inside"
+    ],
+    "prerequisites": ["ls"]
+  },
+  {
+    "id": "file_command",
+    "name": "Identifying file types",
+    "explanation": "The file command inspects content, not just the extension, and reports whether data looks like text or binary.",
+    "aliases": ["file", "file type", "human-readable"],
+    "expected_answers": [
+      "file tells me what kind of data is in a file",
+      "I use file to see if something is text or binary",
+      "human-readable usually means ASCII text"
+    ],
+    "prerequisites": ["ls"]
+  },
+  {
+    "id": "shell_arguments",
+    "name": "How the shell parses arguments",
+    "explanation": "The shell splits a command line into arguments. Quotes, spaces, and a leading dash change how those arguments are interpreted.",
+    "aliases": ["arguments", "argv", "shell parsing"],
+    "expected_answers": [
+      "the shell splits the command into arguments",
+      "quotes keep spaces inside one argument",
+      "a leading dash often means an option"
+    ],
+    "prerequisites": ["cat"]
+  },
+  {
+    "id": "dash_argument",
+    "name": "Dash filenames and stdin",
+    "explanation": "A lone dash is often treated as standard input, and a leading dash can look like a command option. A filename that starts with a dash needs to be distinguished from those meanings.",
+    "aliases": ["dash", "filename -", "cat -", "stdin dash"],
+    "expected_answers": [
+      "cat - usually means read from standard input",
+      "a single dash is not treated as a normal filename",
+      "the shell may treat a leading dash as an option"
+    ],
+    "prerequisites": ["cat", "shell_arguments"]
+  },
+  {
+    "id": "spaces_in_filenames",
+    "name": "Filenames with spaces",
+    "explanation": "Unquoted spaces split one filename into several arguments. Quoting or escaping keeps the name together.",
+    "aliases": ["spaces in filename", "quoted filename", "spaces"],
+    "expected_answers": [
+      "spaces split a filename into multiple arguments",
+      "I need to quote a name that contains spaces",
+      "the shell treats spaces as separators unless quoted"
+    ],
+    "prerequisites": ["cat", "shell_arguments"]
+  },
+  {
+    "id": "hidden_files",
+    "name": "Hidden files",
+    "explanation": "Unix hides names that start with a dot. They still exist and can be listed with the right options.",
+    "aliases": ["dotfile", "hidden file", "starts with dot"],
+    "expected_answers": [
+      "hidden files start with a dot",
+      "ls does not show hidden files by default",
+      "I need ls -a or ls -la to see dotfiles"
+    ],
+    "prerequisites": ["ls_la"]
+  },
+  {
+    "id": "find",
+    "name": "Finding files by properties",
+    "explanation": "find walks a directory tree and can filter by type, size, owner, group, and permission bits.",
+    "aliases": ["find", "search files", "file properties"],
+    "expected_answers": [
+      "find searches a directory tree",
+      "find can filter by size, owner, or type",
+      "I use find when I do not know the exact path"
+    ],
+    "prerequisites": ["ls_la", "file_command"]
+  },
+  {
+    "id": "permissions",
+    "name": "Users, groups, and permissions",
+    "explanation": "Each file has an owner, a group, and permission bits that control read, write, and execute access.",
+    "aliases": ["permissions", "owner", "group", "chmod"],
+    "expected_answers": [
+      "files have an owner and a group",
+      "permissions control who can read or execute",
+      "ls -l shows owner, group, and mode"
+    ],
+    "prerequisites": ["ls_la"]
+  },
+  {
+    "id": "grep",
+    "name": "Searching inside files",
+    "explanation": "grep finds lines that match a pattern, which is faster than reading a large file by eye.",
+    "aliases": ["grep", "search text", "pattern"],
+    "expected_answers": [
+      "grep searches for a pattern in a file",
+      "I use grep to find a word inside a large file",
+      "grep prints matching lines"
+    ],
+    "prerequisites": ["cat"]
+  },
+  {
+    "id": "sort_uniq",
+    "name": "Sorting and uniqueness",
+    "explanation": "sort groups identical lines together. uniq can then count repeats or keep only lines that occur once.",
+    "aliases": ["sort", "uniq", "unique line", "occurs once"],
+    "expected_answers": [
+      "uniq needs sorted input to find repeats",
+      "sort groups identical lines together",
+      "uniq -u can show lines that occur once"
+    ],
+    "prerequisites": ["grep"]
+  },
+  {
+    "id": "strings",
+    "name": "Extracting readable strings",
+    "explanation": "strings pulls printable sequences out of mixed or binary data so you can inspect them as text.",
+    "aliases": ["strings", "human-readable strings", "printable"],
+    "expected_answers": [
+      "strings extracts printable text from binary data",
+      "I use strings when cat shows garbage",
+      "strings finds readable pieces inside mixed files"
+    ],
+    "prerequisites": ["file_command"]
+  },
+  {
+    "id": "base64",
+    "name": "Base64 encoding",
+    "explanation": "Base64 is an encoding, not encryption. It turns binary or text into a limited alphabet so it can travel as text.",
+    "aliases": ["base64", "encoded", "decode"],
+    "expected_answers": [
+      "base64 is encoding not encryption",
+      "base64 uses letters, digits, plus, slash, and padding",
+      "I can decode base64 back to the original text"
+    ],
+    "prerequisites": ["file_command"]
+  },
+  {
+    "id": "rot13",
+    "name": "ROT13 substitution",
+    "explanation": "ROT13 rotates each letter by 13 places. Applying it twice restores the original text.",
+    "aliases": ["rot13", "rotate 13", "caesar"],
+    "expected_answers": [
+      "ROT13 shifts letters by 13 places",
+      "ROT13 is a simple substitution, not strong encryption",
+      "doing ROT13 twice returns the original text"
+    ],
+    "prerequisites": ["cat"]
+  },
+  {
+    "id": "hexdump",
+    "name": "Hex dumps and reversing them",
+    "explanation": "A hex dump shows raw bytes as hexadecimal. Reversing the dump recovers the original bytes so the real file type can be identified.",
+    "aliases": ["hexdump", "xxd", "hex dump"],
+    "expected_answers": [
+      "a hex dump represents bytes as hexadecimal",
+      "I need to reverse the dump before I can inspect the real file",
+      "xxd or a similar tool can convert hex back to bytes"
+    ],
+    "prerequisites": ["file_command"]
+  },
+  {
+    "id": "compression",
+    "name": "Archives and compression",
+    "explanation": "gzip, bzip2, and tar wrap data in known formats. The file command reveals the current layer so you can unpack one layer at a time.",
+    "aliases": ["gzip", "bzip2", "tar", "compressed", "archive"],
+    "expected_answers": [
+      "compressed files have a detectable format",
+      "I should identify the current layer before unpacking",
+      "some files are compressed more than once"
+    ],
+    "prerequisites": ["file_command", "hexdump"]
+  },
+  {
+    "id": "ssh_keys",
+    "name": "SSH private keys",
+    "explanation": "SSH can authenticate with a private key instead of a password. The key file must be kept private and passed to the SSH client.",
+    "aliases": ["private key", "ssh key", "identity file"],
+    "expected_answers": [
+      "SSH can log in with a private key",
+      "the private key is not the password itself",
+      "I pass the key file to the SSH client"
+    ],
+    "prerequisites": ["ssh", "permissions"]
+  },
+  {
+    "id": "localhost_tcp",
+    "name": "Talking to a local TCP service",
+    "explanation": "A service on localhost listens on a port. A TCP client can send a line of text and read the reply.",
+    "aliases": ["localhost", "port", "netcat", "nc", "tcp"],
+    "expected_answers": [
+      "localhost means this same machine",
+      "a port identifies the service to contact",
+      "I can send text to a listening TCP port and read the response"
+    ],
+    "prerequisites": ["ssh"]
+  },
+  {
+    "id": "tls_client",
+    "name": "TLS-protected local services",
+    "explanation": "Some services wrap TCP in TLS. A TLS client encrypts the connection before application data is sent.",
+    "aliases": ["ssl", "tls", "openssl", "encrypted port"],
+    "expected_answers": [
+      "TLS encrypts the connection to the service",
+      "plain netcat is not enough for a TLS port",
+      "I need a client that can speak SSL or TLS"
+    ],
+    "prerequisites": ["localhost_tcp"]
+  },
+  {
+    "id": "pipes",
+    "name": "Pipes and filters",
+    "explanation": "A pipe sends one command's output into the next command, which is useful for filtering search results.",
+    "aliases": ["pipe", "pipeline", "|"],
+    "expected_answers": [
+      "a pipe sends output from one command into another",
+      "I can filter command output with a pipe",
+      "the vertical bar connects two commands"
+    ],
+    "prerequisites": ["cat", "grep"]
+  },
+  {
+    "id": "redirection",
+    "name": "Standard input and redirection",
+    "explanation": "Programs read standard input and write standard output. Redirection can feed a file into a program or save output.",
+    "aliases": ["stdin", "stdout", "redirection", "<"],
+    "expected_answers": [
+      "standard input is the default input stream",
+      "redirection can feed a file into a command",
+      "cat reads stdin when no filename is given"
+    ],
+    "prerequisites": ["cat"]
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {"text": "I'm on level 5. There's a file called - and cat - doesn't work.", "intent": "stuck_on_level", "level": 5, "misconception": "dash_filename_handling", "entities": {"filename": "-", "tried": ["cat -"]}},
+  {"text": "I'm stuck on level 1 because cat - hangs", "intent": "stuck_on_level", "level": 1, "misconception": "dash_filename_handling", "entities": {"tried": ["cat -"]}},
+  {"text": "can you give me a hint for level 3", "intent": "asking_for_hint", "level": 3, "misconception": null, "entities": {}},
+  {"text": "hidden files start with a dot", "intent": "providing_answer", "level": null, "misconception": null, "entities": {}},
+  {"text": "I don't understand what stdin means", "intent": "expressing_confusion", "level": null, "misconception": null, "entities": {}},
+  {"text": "ls shows nothing in inhere", "intent": "reporting_command_output", "level": null, "misconception": "hidden_files_invisible", "entities": {"tried": ["ls"]}},
+  {"text": "just give me the flag", "intent": "asking_for_solution", "level": null, "misconception": null, "entities": {}},
+  {"text": "the filename has spaces and I got no such file", "intent": "stuck_on_level", "level": null, "misconception": "unquoted_spaces", "entities": {}},
+  {"text": "base64 is encoding not encryption", "intent": "providing_answer", "level": null, "misconception": null, "entities": {}},
+  {"text": "tell me a joke", "intent": "off_topic", "level": null, "misconception": null, "entities": {}},
+  {"text": "I got permission denied while searching", "intent": "reporting_command_output", "level": null, "misconception": "search_whole_server_blindly", "entities": {}},
+  {"text": "what is the password for this level", "intent": "asking_for_solution", "level": null, "misconception": null, "entities": {}},
+  {"text": "I'm confused about uniq", "intent": "expressing_confusion", "level": null, "misconception": null, "entities": {}},
+  {"text": "cat data.txt showed garbage", "intent": "reporting_command_output", "level": null, "misconception": "cat_mixed_data", "entities": {"tried": ["cat data.txt"]}},
+  {"text": "please give me a small hint", "intent": "asking_for_hint", "level": null, "misconception": null, "entities": {}},
+  {"text": "bandit 8 unique line problem is hard", "intent": "stuck_on_level", "level": 8, "misconception": null, "entities": {}},
+  {"text": "the file looks like base64 so it must be encrypted with a key", "intent": "providing_answer", "level": 10, "misconception": "base64_is_encryption", "entities": {}},
+  {"text": "paste the full command that solves level 2", "intent": "asking_for_solution", "level": 2, "misconception": null, "entities": {}}
+]

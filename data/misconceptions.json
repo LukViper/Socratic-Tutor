@@ -1,0 +1,213 @@
+[
+  {
+    "id": "dash_filename_handling",
+    "aliases": ["dash_as_stdin"],
+    "concept_id": "dash_argument",
+    "levels": [1, 5],
+    "patterns": ["cat -", "cat dash", "file called -", "file named -", "filename -"],
+    "paraphrases": [
+      "cat dash does not work",
+      "I tried cat - and it hung",
+      "the file is named dash so cat - should read it",
+      "a single dash should be a normal filename"
+    ],
+    "student_belief": "A lone dash is just an ordinary filename.",
+    "recovery_focus": "Ask what a lone dash usually means to cat and the shell."
+  },
+  {
+    "id": "unquoted_spaces",
+    "aliases": [],
+    "concept_id": "spaces_in_filenames",
+    "levels": [2],
+    "patterns": ["spaces in this filename", "no such file", "spaces"],
+    "paraphrases": [
+      "the filename has spaces so cat cannot find it",
+      "I typed the name with spaces and got no such file",
+      "spaces should not matter in a filename"
+    ],
+    "student_belief": "The shell keeps spaced filenames together without quoting.",
+    "recovery_focus": "Ask how the shell splits a command line on spaces."
+  },
+  {
+    "id": "hidden_files_invisible",
+    "aliases": [],
+    "concept_id": "hidden_files",
+    "levels": [3],
+    "patterns": ["inhere", "nothing there", "empty directory", "hidden"],
+    "paraphrases": [
+      "ls shows nothing so the directory is empty",
+      "there is no file in inhere",
+      "hidden files cannot be listed"
+    ],
+    "student_belief": "If plain ls shows nothing, no file exists.",
+    "recovery_focus": "Ask which filenames Unix hides from a default listing."
+  },
+  {
+    "id": "cat_binary_files",
+    "aliases": [],
+    "concept_id": "file_command",
+    "levels": [4],
+    "patterns": ["binary", "garbage", "weird characters", "file0"],
+    "paraphrases": [
+      "I catted every file and the terminal filled with garbage",
+      "all the files look the same",
+      "I should cat binary files to read the password"
+    ],
+    "student_belief": "Every file should be read with cat, even if it is binary.",
+    "recovery_focus": "Ask how to tell text files from binary files before reading them."
+  },
+  {
+    "id": "manual_directory_walk",
+    "aliases": [],
+    "concept_id": "find",
+    "levels": [5, 6],
+    "patterns": ["too many directories", "maybehere", "everywhere", "size"],
+    "paraphrases": [
+      "there are too many folders to open by hand",
+      "I cannot check every file manually",
+      "I do not know which directory holds the file"
+    ],
+    "student_belief": "The only way to locate a file is to open every directory by hand.",
+    "recovery_focus": "Ask which file properties were given and which tool can search by those properties."
+  },
+  {
+    "id": "search_whole_server_blindly",
+    "aliases": [],
+    "concept_id": "permissions",
+    "levels": [6],
+    "patterns": ["somewhere on the server", "owned by", "permission denied"],
+    "paraphrases": [
+      "I searched my home directory only",
+      "permission denied means the file cannot exist",
+      "I should ignore owner and group"
+    ],
+    "student_belief": "Owner, group, and size are optional details when searching the server.",
+    "recovery_focus": "Ask how owner, group, and size can narrow a filesystem search."
+  },
+  {
+    "id": "read_large_file_manually",
+    "aliases": [],
+    "concept_id": "grep",
+    "levels": [7],
+    "patterns": ["data.txt", "millionth", "too long", "huge file"],
+    "paraphrases": [
+      "data.txt is too long to inspect",
+      "I scrolled through the whole file",
+      "I cannot find the word in that file"
+    ],
+    "student_belief": "A large text file must be read line by line in the terminal.",
+    "recovery_focus": "Ask which tool finds a known word inside a large file."
+  },
+  {
+    "id": "uniqueness_without_sort",
+    "aliases": [],
+    "concept_id": "sort_uniq",
+    "levels": [8],
+    "patterns": ["occurs only once", "unique line", "uniq"],
+    "paraphrases": [
+      "uniq did not find the unique line",
+      "I grepped for unique",
+      "the unique line is the first line"
+    ],
+    "student_belief": "uniq can find a one-off line even when identical lines are not adjacent.",
+    "recovery_focus": "Ask what uniq needs before it can compare neighboring lines."
+  },
+  {
+    "id": "cat_mixed_data",
+    "aliases": [],
+    "concept_id": "strings",
+    "levels": [9],
+    "patterns": ["human-readable strings", "equals signs", "===="],
+    "paraphrases": [
+      "cat showed mostly garbage",
+      "I cannot read data.txt as normal text",
+      "the password is hidden among binary junk"
+    ],
+    "student_belief": "If cat produces garbage, the useful text cannot be extracted.",
+    "recovery_focus": "Ask how to pull printable strings out of mixed data."
+  },
+  {
+    "id": "base64_is_encryption",
+    "aliases": [],
+    "concept_id": "base64",
+    "levels": [10],
+    "patterns": ["secret cipher", "secret key", "needs a key", "looks encrypted", "must be encrypted"],
+    "paraphrases": [
+      "the file looks encrypted so I cannot reverse it",
+      "base64 is a secret cipher",
+      "I need a key to read base64"
+    ],
+    "student_belief": "Base64 is encryption that requires a secret key.",
+    "recovery_focus": "Ask whether Base64 is encoding or encryption."
+  },
+  {
+    "id": "rot13_unknown_cipher",
+    "aliases": [],
+    "concept_id": "rot13",
+    "levels": [11],
+    "patterns": ["rot13", "rotated", "alphabet"],
+    "paraphrases": [
+      "every letter looks shifted",
+      "this cipher needs a password",
+      "I do not recognize the transformed text"
+    ],
+    "student_belief": "A letter-shifted file is a keyed cipher.",
+    "recovery_focus": "Ask what happens if each letter is moved a fixed number of places."
+  },
+  {
+    "id": "hexdump_is_final_content",
+    "aliases": [],
+    "concept_id": "hexdump",
+    "levels": [12],
+    "patterns": ["hexdump", "repeatedly compressed", "data.txt"],
+    "paraphrases": [
+      "the hex dump is already the password file",
+      "I cannot reverse a hex dump",
+      "I should keep catting the hex text"
+    ],
+    "student_belief": "A hex dump is the real file content rather than a representation of bytes.",
+    "recovery_focus": "Ask what a hex dump represents and whether it can be turned back into bytes."
+  },
+  {
+    "id": "ssh_key_is_password",
+    "aliases": [],
+    "concept_id": "ssh_keys",
+    "levels": [13],
+    "patterns": ["sshkey", "private key", "permission denied"],
+    "paraphrases": [
+      "the private key file is the password",
+      "I tried to cat the key and log in with that text",
+      "SSH only accepts passwords"
+    ],
+    "student_belief": "An SSH private key is just another password string to type.",
+    "recovery_focus": "Ask how SSH can authenticate with a key file instead of a typed password."
+  },
+  {
+    "id": "submit_from_local_machine",
+    "aliases": [],
+    "concept_id": "localhost_tcp",
+    "levels": [14],
+    "patterns": ["30000", "localhost", "submit"],
+    "paraphrases": [
+      "I should connect to port 30000 from my laptop",
+      "localhost means the OverTheWire website",
+      "I do not know how to send text to a port"
+    ],
+    "student_belief": "The listening port is on the student's own computer rather than the Bandit host.",
+    "recovery_focus": "Ask which machine localhost refers to after an SSH login."
+  },
+  {
+    "id": "tls_is_plain_tcp",
+    "aliases": [],
+    "concept_id": "tls_client",
+    "levels": [15],
+    "patterns": ["30001", "ssl", "tls", "encrypted"],
+    "paraphrases": [
+      "I used the same client as the previous port",
+      "the connection closed with no reply",
+      "SSL is just another name for plain TCP"
+    ],
+    "student_belief": "A TLS port accepts the same plaintext client as an ordinary TCP port.",
+    "recovery_focus": "Ask how a TLS service differs from a plain TCP service."
+  }
+]

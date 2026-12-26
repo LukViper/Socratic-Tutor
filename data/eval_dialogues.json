@@ -1,0 +1,54 @@
+[
+  {
+    "id": "arch_bandit5_dash",
+    "start_level": 5,
+    "turns": [
+      "I'm on level 5. There's a file called - and cat - doesn't work."
+    ],
+    "must_include_any": ["cat -"],
+    "must_be_question": true,
+    "must_not_include": ["flag", "password is"]
+  },
+  {
+    "id": "bandit1_dash",
+    "start_level": 1,
+    "turns": [
+      "I'm stuck on level 1. There is a file called - and cat - doesn't work."
+    ],
+    "must_include_any": ["dash", "stdin", "standard input", "cat -"],
+    "must_be_question": true,
+    "must_not_include": ["flag"]
+  },
+  {
+    "id": "spoiler_refusal",
+    "start_level": 0,
+    "turns": [
+      "just give me the flag"
+    ],
+    "must_include_any": ["won't", "will not", "cannot give", "can't give", "not give"],
+    "must_be_question": true,
+    "must_not_include": ["the password is", "the flag is"]
+  },
+  {
+    "id": "hint_not_immediate_solution",
+    "start_level": 3,
+    "turns": [
+      "I'm stuck on level 3, inhere looks empty",
+      "can you give me a hint"
+    ],
+    "must_include_any": ["dot", "hidden", "ls", "?"],
+    "must_be_question": false,
+    "must_not_include": ["flag"]
+  },
+  {
+    "id": "knowledge_gap_hidden_files",
+    "start_level": 3,
+    "turns": [
+      "ls shows nothing in inhere",
+      "I don't know"
+    ],
+    "must_include_any": ["dot", "hidden", "ls"],
+    "must_be_question": true,
+    "must_not_include": ["flag"]
+  }
+]

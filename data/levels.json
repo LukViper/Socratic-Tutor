@@ -1,0 +1,178 @@
+[
+  {
+    "level": 0,
+    "title": "First login",
+    "goal": "connect_and_read_home_file",
+    "summary": "Connect to the Bandit host and inspect a clearly named file in the home directory.",
+    "concepts": ["ssh", "ls", "cat"],
+    "stuck_points": ["cannot connect", "wrong port", "do not know which file to read"],
+    "default_question": "After you log in, what command would you use to see which files are in the home directory?",
+    "simple_question": "What does ls show you?",
+    "hint": "Bandit expects an SSH login on a non-default port, then a look around the home directory."
+  },
+  {
+    "level": 1,
+    "title": "Filename that looks like an option",
+    "goal": "read_file_starting_with_dash",
+    "summary": "Read a file whose name is a single dash, which the shell treats specially.",
+    "concepts": ["ls", "cat", "shell_arguments", "redirection", "dash_argument"],
+    "stuck_points": ["cat - hangs", "file called -", "invalid option"],
+    "default_question": "What does cat - normally mean when you do not give it a real filename?",
+    "simple_question": "If a command sees a single dash, might it think you mean standard input?",
+    "hint": "A lone dash is often treated as stdin or as the start of an option, so the shell needs a clearer filename."
+  },
+  {
+    "level": 2,
+    "title": "Spaces in a filename",
+    "goal": "read_file_with_spaces",
+    "summary": "Read a filename that contains spaces, which the shell otherwise splits into separate arguments.",
+    "concepts": ["cat", "shell_arguments", "spaces_in_filenames"],
+    "stuck_points": ["no such file", "spaces in this filename", "too many arguments"],
+    "default_question": "How does the shell treat spaces when it splits your command into arguments?",
+    "simple_question": "If a filename contains spaces, is it still one name or several words to the shell?",
+    "hint": "Unquoted spaces break one filename into multiple arguments. Quoting keeps the name together."
+  },
+  {
+    "level": 3,
+    "title": "Hidden file",
+    "goal": "find_hidden_file",
+    "summary": "Find a file whose name starts with a dot inside the inhere directory.",
+    "concepts": ["ls", "ls_la", "hidden_files", "cat"],
+    "stuck_points": ["inhere looks empty", "ls shows nothing", "hidden file"],
+    "default_question": "Which filenames does plain ls hide, and which option reveals them?",
+    "simple_question": "Do files whose names start with a dot appear in a default listing?",
+    "hint": "Unix hides names that begin with a dot. A listing flag can show those names."
+  },
+  {
+    "level": 4,
+    "title": "Only human-readable file",
+    "goal": "identify_human_readable_file",
+    "summary": "Among several dashed filenames, find the one whose contents are human-readable text.",
+    "concepts": ["ls_la", "file_command", "dash_argument", "cat"],
+    "stuck_points": ["garbage output", "many files named -file", "which file is text"],
+    "default_question": "How can you check a file's type before dumping its contents to the terminal?",
+    "simple_question": "What happens if you cat a binary file?",
+    "hint": "The file command reports whether data looks like ASCII text or binary."
+  },
+  {
+    "level": 5,
+    "title": "File with specific properties",
+    "goal": "find_file_by_size_and_type",
+    "summary": "Search a directory tree for a human-readable file with a given size that is not executable.",
+    "concepts": ["find", "file_command", "permissions", "ls_la"],
+    "stuck_points": ["too many directories", "maybehere", "1033 bytes", "not executable"],
+    "default_question": "Which properties of the target file could you give to a search tool?",
+    "simple_question": "If there are many nested folders, is opening each one by hand practical?",
+    "hint": "find can filter a tree by size, type, and whether a file is executable."
+  },
+  {
+    "level": 6,
+    "title": "Search the server by owner",
+    "goal": "find_file_by_owner_group_size",
+    "summary": "Search beyond the home directory for a file with a given owner, group, and size.",
+    "concepts": ["find", "permissions"],
+    "stuck_points": ["somewhere on the server", "permission denied", "owned by bandit7"],
+    "default_question": "How can owner, group, and size narrow a search of the wider filesystem?",
+    "simple_question": "Is the target file guaranteed to be in your home directory?",
+    "hint": "A filesystem search can filter by user, group, and exact size, while permission errors can be ignored."
+  },
+  {
+    "level": 7,
+    "title": "Word in a large file",
+    "goal": "search_large_text_file",
+    "summary": "Find the line next to a known word inside a large text file.",
+    "concepts": ["grep", "cat"],
+    "stuck_points": ["data.txt is huge", "millionth", "cannot scroll"],
+    "default_question": "Which tool finds lines that contain a known word?",
+    "simple_question": "Would you read a huge text file by scrolling, or search it?",
+    "hint": "grep prints lines that match a pattern, which is faster than reading the whole file."
+  },
+  {
+    "level": 8,
+    "title": "The line that occurs once",
+    "goal": "find_unique_line",
+    "summary": "Find the only line in a text file that does not repeat.",
+    "concepts": ["sort_uniq", "grep", "pipes"],
+    "stuck_points": ["occurs only once", "uniq failed", "repeated lines"],
+    "default_question": "Why does uniq usually need its input sorted first?",
+    "simple_question": "If identical lines are scattered, can uniq see that they are repeats?",
+    "hint": "sort brings identical lines together so uniq can count them or keep unique lines."
+  },
+  {
+    "level": 9,
+    "title": "Readable strings in mixed data",
+    "goal": "extract_readable_strings",
+    "summary": "Extract human-readable strings from mixed data and notice the ones preceded by several equals signs.",
+    "concepts": ["strings", "file_command", "grep", "pipes"],
+    "stuck_points": ["cat shows garbage", "human-readable strings", "equals signs"],
+    "default_question": "If a file is not clean text, how can you still extract printable pieces?",
+    "simple_question": "What does cat do when a file contains binary junk?",
+    "hint": "strings pulls printable sequences out of mixed data; grep can then look for a marker."
+  },
+  {
+    "level": 10,
+    "title": "Base64 data",
+    "goal": "decode_base64",
+    "summary": "Recognize Base64-encoded text and reverse the encoding.",
+    "concepts": ["base64", "file_command", "cat"],
+    "stuck_points": ["looks encoded", "base64", "cannot read data.txt"],
+    "default_question": "Is Base64 encryption that needs a secret key, or an encoding you can reverse?",
+    "simple_question": "Does the file use a small alphabet of letters, digits, plus, and slash?",
+    "hint": "Base64 is reversible encoding. A decode step restores the original text."
+  },
+  {
+    "level": 11,
+    "title": "ROT13 text",
+    "goal": "reverse_rot13",
+    "summary": "Recognize a letter rotation and reverse it.",
+    "concepts": ["rot13", "cat"],
+    "stuck_points": ["letters look shifted", "rotated alphabet", "cannot read the words"],
+    "default_question": "If every letter has moved a fixed number of places, what kind of transform is that?",
+    "simple_question": "Are the characters still letters, just shifted in the alphabet?",
+    "hint": "ROT13 rotates letters by 13 places and is undone by rotating again."
+  },
+  {
+    "level": 12,
+    "title": "Hex dump and nested compression",
+    "goal": "reverse_hexdump_and_compression",
+    "summary": "Turn a hex dump back into bytes, then identify and unpack successive compression layers.",
+    "concepts": ["hexdump", "compression", "file_command"],
+    "stuck_points": ["hexdump", "repeatedly compressed", "unknown file type"],
+    "default_question": "What does a hex dump represent, and what should you recover before checking the file type?",
+    "simple_question": "Is the hex text itself the original file, or a representation of its bytes?",
+    "hint": "Reverse the dump to bytes, then use file to identify each compression layer before unpacking it."
+  },
+  {
+    "level": 13,
+    "title": "SSH private key",
+    "goal": "login_with_private_key",
+    "summary": "Use a private key file to SSH to the next Bandit account.",
+    "concepts": ["ssh", "ssh_keys", "permissions"],
+    "stuck_points": ["sshkey.private", "password login fails", "private key"],
+    "default_question": "Can SSH authenticate with a key file instead of a typed password?",
+    "simple_question": "Is the private key itself the next password, or a login credential of another kind?",
+    "hint": "SSH clients can take an identity file. The key is used to log in, not submitted as a password string."
+  },
+  {
+    "level": 14,
+    "title": "Submit to a local port",
+    "goal": "submit_password_to_local_port",
+    "summary": "Send the current level password to a service listening on localhost port 30000.",
+    "concepts": ["localhost_tcp", "ssh"],
+    "stuck_points": ["port 30000", "localhost", "how to submit"],
+    "default_question": "After you are logged into Bandit, which machine does localhost refer to?",
+    "simple_question": "Is port 30000 on your laptop, or on the remote Bandit host?",
+    "hint": "A TCP client on the Bandit host can send a line of text to a localhost port and print the reply."
+  },
+  {
+    "level": 15,
+    "title": "Submit over TLS",
+    "goal": "submit_password_over_tls",
+    "summary": "Send the current level password to a TLS service on localhost port 30001.",
+    "concepts": ["tls_client", "localhost_tcp"],
+    "stuck_points": ["port 30001", "ssl", "connection failed"],
+    "default_question": "If the service speaks TLS, is a plain TCP client enough?",
+    "simple_question": "Did the previous port accept plaintext, and might this one expect encryption first?",
+    "hint": "A TLS client encrypts the session before you send the password text."
+  }
+]
