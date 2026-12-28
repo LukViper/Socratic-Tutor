@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: socratic-ctf-tutor
+    runtime: python
+    plan: free
+    region: oregon
+    branch: master
+    buildCommand: pip install streamlit spacy scikit-learn numpy joblib && python -m spacy download en_core_web_sm
+    startCommand: streamlit run app.py --server.address 0.0.0.0 --server.port $PORT --server.headless true --browser.gatherUsageStats false
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.14.10"
+      - key: TOKENIZERS_PARALLELISM
+        value: "false"
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: STREAMLIT_BROWSER_GATHER_USAGE_STATS
+        value: "false"
+      - key: TUTOR_LOW_MEMORY
+        value: "1"

@@ -26,7 +26,8 @@ htmlcov/
 .tox/
 .nox/
 
-# Streamlit and local app state
+# Streamlit, Vercel, and local app state
+.vercel/
 .streamlit/secrets.toml
 data/tutor.db
 data/*.db-journal

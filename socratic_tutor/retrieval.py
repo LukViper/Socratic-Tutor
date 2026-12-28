@@ -7,6 +7,7 @@ import re
 from collections import Counter
 from typing import Any
 
+from socratic_tutor.config import LOW_MEMORY
 from socratic_tutor.kb import load_kb
 from socratic_tutor.models import cosine_sim, embed_texts
 
@@ -105,7 +106,7 @@ class HybridRetriever:
             )
         corpus = [self._doc_text(doc) for doc in self.docs]
         self.bm25 = BM25(corpus)
-        self.embeddings = embed_texts(corpus)
+        self.embeddings = None if LOW_MEMORY else embed_texts(corpus)
 
     def _doc_text(self, doc: dict[str, Any]) -> str:
         return " ".join(
@@ -128,12 +129,15 @@ class HybridRetriever:
     ) -> list[dict[str, Any]]:
         bm25_scores = self.bm25.score(query)
         max_bm25 = max(bm25_scores) if bm25_scores else 1.0
-        query_vec = embed_texts([query])[0]
+        query_vec = None if LOW_MEMORY else embed_texts([query])[0]
         ranked = []
         for idx, doc in enumerate(self.docs):
-            dense = cosine_sim(query_vec, self.embeddings[idx])
             sparse = bm25_scores[idx] / max_bm25 if max_bm25 else 0.0
-            score = 0.45 * sparse + 0.55 * dense
+            if LOW_MEMORY or self.embeddings is None or query_vec is None:
+                score = sparse
+            else:
+                dense = cosine_sim(query_vec, self.embeddings[idx])
+                score = 0.45 * sparse + 0.55 * dense
             if level in doc.get("levels", []):
                 score += 0.18
             if concept_id and doc.get("concept_id") == concept_id:

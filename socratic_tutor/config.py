@@ -1,9 +1,12 @@
+import os
 from pathlib import Path
+
+LOW_MEMORY = os.environ.get("TUTOR_LOW_MEMORY", "").strip().lower() in {"1", "true", "yes"}
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 MODEL_DIR = ROOT / "models"
-DB_PATH = DATA_DIR / "tutor.db"
+DB_PATH = Path(os.environ["TUTOR_DB_PATH"]) if os.environ.get("TUTOR_DB_PATH") else DATA_DIR / "tutor.db"
 
 EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 NLI_MODEL = "typeform/distilbert-base-uncased-mnli"

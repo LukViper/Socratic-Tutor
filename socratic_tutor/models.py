@@ -5,11 +5,13 @@ from __future__ import annotations
 from functools import lru_cache
 from typing import Any
 
-from socratic_tutor.config import EMBEDDING_MODEL, NLI_MODEL, SPACY_MODEL
+from socratic_tutor.config import EMBEDDING_MODEL, LOW_MEMORY, NLI_MODEL, SPACY_MODEL
 
 
 @lru_cache(maxsize=1)
 def get_embedder() -> Any:
+    if LOW_MEMORY:
+        return None
     from sentence_transformers import SentenceTransformer
 
     return SentenceTransformer(EMBEDDING_MODEL)
@@ -30,6 +32,8 @@ def get_spacy() -> Any:
 
 @lru_cache(maxsize=1)
 def get_nli() -> tuple[Any, Any] | None:
+    if LOW_MEMORY:
+        return None
     try:
         import torch
         from transformers import AutoModelForSequenceClassification, AutoTokenizer
@@ -47,7 +51,10 @@ def embed_texts(texts: list[str]):
 
     if not texts:
         return np.zeros((0, 384), dtype="float32")
-    vectors = get_embedder().encode(texts, convert_to_numpy=True, normalize_embeddings=True)
+    embedder = get_embedder()
+    if embedder is None:
+        return np.zeros((len(texts), 384), dtype="float32")
+    vectors = embedder.encode(texts, convert_to_numpy=True, normalize_embeddings=True)
     return vectors
 
 
@@ -62,6 +69,14 @@ def cosine_sim(a, b) -> float:
 def max_similarity(query: str, candidates: list[str]) -> tuple[float, str | None]:
     if not query or not candidates:
         return 0.0, None
+    if LOW_MEMORY:
+        from sklearn.feature_extraction.text import TfidfVectorizer
+        from sklearn.metrics.pairwise import cosine_similarity
+
+        matrix = TfidfVectorizer(ngram_range=(1, 2)).fit_transform([query, *candidates])
+        scores = cosine_similarity(matrix[0:1], matrix[1:]).ravel()
+        best = int(scores.argmax())
+        return float(scores[best]), candidates[best]
     vectors = embed_texts([query, *candidates])
     query_vec = vectors[0]
     best_score = -1.0

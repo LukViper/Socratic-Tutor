@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "pip install -r requirements.txt && pip install --force-reinstall --no-deps 'torch' --index-url https://download.pytorch.org/whl/cpu && python -m spacy download en_core_web_sm",
+  "functions": {
+    "vercel_app.py": {
+      "maxDuration": 300,
+      "excludeFiles": "{tests,eval,.pytest_cache,.git}/**"
+    }
+  }
+}
